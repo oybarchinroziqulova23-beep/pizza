@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container" role="main">
+    <div class="left">
+      <h1>Pitsa buyurtma qilish</h1>
+      <p class="lead">Noni, kattaligi, ustiga qo'yiladiganlar va qo'shimchalarni tanlang. Pastda shaxsiy ma'lumotlarni kiriting.</p>
+
+      <form id="orderForm" autocomplete="off" novalidate>
+        <!-- Bread type -->
+        <fieldset>
+          <legend>Noni qanday bo'lsin?</legend>
+          <div class="row" id="crustGroup">
+            <label class="option">
+              <div class="circle-input">
+                <input type="radio" name="crust" value="Yupqa" checked />
+                <span>Yupqa</span>
+              </div>
+            </label>
+            <label class="option">
+              <input type="radio" name="crust" value="O'rtacha" />
+              <span>O'rtacha</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="crust" value="Qalin" />
+              <span>Qalin</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Size -->
+        <fieldset>
+          <legend>Kattaligi</legend>
+          <div class="row" id="sizeGroup">
+            <label class="option">
+              <input type="radio" name="size" value="25" checked />
+              <span>25 cm</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="size" value="30" />
+              <span>30 cm</span>
+            </label>
+            <label class="option">
+              <input type="radio" name="size" value="35" />
+              <span>35 cm</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Ingridients -->
+        <fieldset>
+          <legend>Ustiga nima solaylik?</legend>
+          <div class="checkbox-inline">
+            <label class="option">
+              <input type="checkbox" name="topping" value="Pomidor" />
+              <span>Pomidor</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="topping" value="Kurka go'shti" />
+              <span>Kurka go'shti</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="topping" value="Zaytun" />
+              <span>Zaytun</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="topping" value="Tuzlangan Bodring" />
+              <span>Tuzlangan Bodring</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="topping" value="Qo'ziqorin" />
+              <span>Qo'ziqorin</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="topping" value="Qazi" />
+              <span>Qazi</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Extras -->
+        <fieldset>
+          <legend>Qo'shimchalar</legend>
+          <div class="checkbox-inline">
+            <label class="option">
+              <input type="checkbox" name="extra" value="Achichiq" />
+              <span>Achichiq</span>
+            </label>
+            <label class="option">
+              <input type="checkbox" name="extra" value="Sosiskali" />
+              <span>Sosiskali</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Quantity -->
+        <fieldset>
+          <legend>Miqdor</legend>
+          <div style="max-width:140px">
+            <input type="number" id="quantity" name="quantity" min="1" value="1" />
+          </div>
+        </fieldset>
+
+        <!-- Customer info -->
+        <fieldset>
+          <legend>Buyurtmachi ma'lumotlari</legend>
+          <label class="input">Ism (to'liq)
+            <input type="text" id="name" name="name" placeholder="Ismingiz" required />
+          </label>
+
+          <label class="input">Telefon raqam
+            <input type="tel" id="phone" name="phone" placeholder="+998901234567" required />
+          </label>
+
+          <label class="input">Manzil
+            <textarea id="address" name="address" placeholder="Manzil (mahalla, ko'cha, uy)"></textarea>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit">Buyurtma berish</button>
+          <button type="button" class="ghost" id="previewBtn">Oldindan ko'rish</button>
+          <div style="flex:1"></div>
+        </div>
+
+        <div id="formErrors" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <aside class="right">
+      <div class="summary">
+        <div class="card">
+          <h3>Buyurtma qisqacha</h3>
+          <div class="line"><span>Non</span><span id="sumCrust">Yupqa</span></div>
+          <div class="line"><span>Kattaligi</span><span id="sumSize">25 cm</span></div>
+          <div class="line"><span>Ustida</span><span id="sumToppings">—</span></div>
+          <div class="line"><span>Qo'shimcha</span><span id="sumExtras">—</span></div>
+          <div class="line"><span>Miqdori</span><span id="sumQty">1</span></div>
+          <hr />
+          <div class="line total"><span>Jami (taxminiy)</span><span id="sumTotal">35 000 so'm</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script src="./index.js"></script>
+</body>
+</html>
